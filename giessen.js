@@ -8,9 +8,13 @@ const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=
 const box=document.getElementById('giessen');
 if(box){
   const s=box.dataset.plant,btn=el('button','💧 Gegossen'),last=el('p'),list=el('ul');
-  box.append(btn,last,el('h2','Gießtagebuch'),list);
+  const cal=el('a','📅 In Kalender eintragen');cal.target='_blank';cal.rel='noopener';
+  const utc=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,'');
+  box.append(btn,last,cal,el('h2','Gießtagebuch'),list);
   const draw=()=>{const a=load(s);list.replaceChildren();
     last.textContent=a.length?'Zuletzt gegossen: '+ago(a[0]):'Noch kein Eintrag.';
+    cal.hidden=!a.length;
+    if(a.length)cal.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'💧 '+document.querySelector('h1').textContent+' gegossen',dates:utc(a[0])+'/'+utc(a[0]+9e5),details:location.href});
     a.forEach((t,i)=>{const li=el('li'),x=el('button','✕');li.append(el('span',fmt(t)),x);x.className='del';x.setAttribute('aria-label','Eintrag löschen');
       x.onclick=()=>{if(confirm('Eintrag löschen?')){const b=load(s);b.splice(i,1);if(save(s,b))draw()}};list.append(li)})};
   btn.onclick=()=>{const a=load(s);if(a.length&&Date.now()-a[0]<6e4)return;a.unshift(Date.now());if(save(s,a))draw()};

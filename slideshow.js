@@ -11,5 +11,5 @@ const show=n=>{i=(n+f.length)%f.length;img.src=f[i][0];cap.textContent=f[i][1]+'
 prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
 let x0=null;img.ontouchstart=e=>x0=e.touches[0].clientX;
 img.ontouchend=e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)show(d<0?i+1:i-1)};
-box.replaceChildren(img,nav);f.length<2&&nav.setAttribute('hidden','');show(i);
+box.replaceChildren(img,nav);if(f.length<2)nav.style.display='none';show(i);
 })();
